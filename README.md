@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aoun (عونك)
 
-## Getting Started
+Aoun means "your support." It is an installable web app (PWA) that places a real
+AI voice call on your behalf in the UAE, holds the whole conversation with a real
+person in a natural Emirati Arabic voice, completes a task you describe in plain
+words, and brings the structured result back to your phone, your WhatsApp, and a
+push notification.
 
-First, run the development server:
+## Highlights
+
+- Chat or voice intake that turns a plain-language request into a call brief.
+- Real outbound calls via ElevenLabs Conversational AI over an imported Twilio
+  number, landing in the UAE as an ordinary phone call.
+- Live result screen (Supabase Realtime), WhatsApp summary with a location pin,
+  web push, and call-recording playback.
+- Pay-per-call credits, settings, history, and an installable PWA shell.
+
+## Tech stack
+
+Next.js 16 (App Router) · TypeScript · React 19 · Tailwind CSS v4 · Supabase
+(Auth, Postgres, Realtime) · ElevenLabs · Twilio · WhatsApp Cloud API · OpenAI.
+
+See `PROJECT.md` for the full specification and architecture.
+
+## Running locally
+
+This app depends on several external services and will not start without their
+credentials. Copy the template and fill in your own keys:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # then fill in every value
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+You will need your own Supabase project, ElevenLabs agents, a Twilio number
+imported into ElevenLabs, a WhatsApp Cloud API app, and an OpenAI key. Without
+these the app cannot place calls or sign users in.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## License
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Proprietary. All rights reserved. See `LICENSE`. This repository is shared for
+viewing only; no reuse or redistribution is permitted without written consent.

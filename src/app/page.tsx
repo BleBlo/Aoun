@@ -1,65 +1,150 @@
-import Image from "next/image";
+import Link from "next/link";
+import { AounMark, Logo } from "@/components/brand";
+import { BUNDLES, FREE_STARTER_CREDITS } from "@/lib/billing";
+
+const steps = [
+  {
+    title: "Set the objective",
+    body: "Type any task in plain language, the number to call, and the language and voice you want.",
+  },
+  {
+    title: "Aoun makes the call",
+    body: "A natural AI voice handles the whole conversation for you, in the language you chose.",
+  },
+  {
+    title: "Get the result",
+    body: "The outcome lands in the app and on WhatsApp with a location pin.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="relative flex min-h-dvh flex-col">
+      <header
+        className="aoun-wide flex items-center justify-between"
+        style={{ paddingTop: "calc(1.75rem + env(safe-area-inset-top))" }}
+      >
+        <Logo />
+        <Link
+          href="/login"
+          className="text-sm font-medium text-muted transition-colors hover:text-cream"
+        >
+          Sign in
+        </Link>
+      </header>
+
+      <section className="aoun-wide flex flex-1 flex-col items-center justify-center py-16 text-center sm:py-24">
+        <div className="animate-fade-up">
+          <AounMark
+            size={76}
+            className="mx-auto drop-shadow-[0_12px_40px_rgba(47,224,166,0.25)] sm:hidden"
+          />
+          <AounMark
+            size={96}
+            className="mx-auto hidden drop-shadow-[0_12px_40px_rgba(47,224,166,0.25)] sm:block"
+          />
+        </div>
+
+        <p
+          className="eyebrow mt-8 animate-fade-up"
+          style={{ animationDelay: "60ms" }}
+        >
+          AI voice calls into the UAE
+        </p>
+
+        <h1
+          className="mt-4 animate-fade-up text-4xl font-semibold leading-[1.1] tracking-tight text-cream sm:text-6xl"
+          style={{ animationDelay: "120ms" }}
+        >
+          Your support,
+          <br />
+          on the line.
+        </h1>
+
+        <p
+          className="mt-5 max-w-sm animate-fade-up text-balance text-[1.05rem] leading-relaxed text-muted sm:mt-6 sm:max-w-xl sm:text-xl"
+          style={{ animationDelay: "180ms" }}
+        >
+          Aoun places a real phone call for any task you give it, in the language
+          and voice you choose, and brings the result back to you.
+        </p>
+
+        <div
+          className="mt-9 flex w-full max-w-xs animate-fade-up justify-center sm:max-w-none"
+          style={{ animationDelay: "240ms" }}
+        >
+          <Link href="/login" className="btn-primary w-full sm:w-auto sm:px-12">
+            Get started
+          </Link>
+        </div>
+      </section>
+
+      <section className="aoun-wide pb-20">
+        <ol className="grid gap-3 sm:grid-cols-3 sm:gap-4">
+          {steps.map((step, i) => (
+            <li key={step.title} className="card flex gap-4 p-5">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-ink-soft text-sm font-semibold text-jade">
+                {i + 1}
+              </span>
+              <div>
+                <p className="font-medium text-cream">{step.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">
+                  {step.body}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="aoun-wide pb-20">
+        <div className="text-center">
+          <p className="eyebrow">Pricing</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-cream sm:text-3xl">
+            Pay per call. No subscription.
+          </h2>
+          <p className="mt-2 text-muted">
+            Your first {FREE_STARTER_CREDITS} calls are free.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3 sm:gap-4">
+          {BUNDLES.map((b, i) => (
+            <div
+              key={b.id}
+              className={`card p-6 text-center ${
+                i === 1 ? "border-jade/50" : ""
+              }`}
+            >
+              {i === 1 && (
+                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-jade">
+                  Most popular
+                </p>
+              )}
+              <p className="text-lg font-semibold text-cream">{b.name}</p>
+              <p className="mt-3 text-3xl font-semibold tracking-tight text-cream">
+                AED {b.priceAed}
+              </p>
+              <p className="mt-1 text-sm text-muted">{b.calls} calls</p>
+              <p className="mt-3 text-xs leading-relaxed text-faint">
+                {b.tagline}
+              </p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="aoun-wide pb-10 text-center">
+        <p className="text-xs text-faint">Aoun (عونك) means your support.</p>
+        <p className="mt-2 text-xs text-faint">
+          <Link href="/terms" className="transition-colors hover:text-muted">
+            Terms of Service
+          </Link>
+          {"   ·   "}
+          <Link href="/privacy" className="transition-colors hover:text-muted">
+            Privacy Policy
+          </Link>
+        </p>
+      </footer>
+    </main>
   );
 }

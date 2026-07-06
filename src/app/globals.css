@@ -1,26 +1,358 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===========================================================================
+   Aoun design system
+   A confident, premium identity: deep jade-black canvas, a luminous jade
+   accent for action and success, and a warm gold for highlights and Arabic
+   flourishes. Mobile first, generous spacing, calm motion.
+   =========================================================================== */
+
+@theme {
+  /* Canvas and surfaces */
+  --color-ink: #07120e;
+  --color-ink-soft: #0a1813;
+  --color-surface: #0e1c17;
+  --color-surface-2: #13271f;
+  --color-line: #1e3329;
+  --color-line-soft: #16271f;
+
+  /* Brand accents */
+  --color-jade: #2fe0a6;
+  --color-jade-deep: #11b083;
+  --color-jade-glow: #2fe0a6;
+  --color-gold: #e7c480;
+  --color-gold-deep: #c9a25a;
+
+  /* Text */
+  --color-cream: #f3f6f2;
+  --color-muted: #8fa39b;
+  --color-faint: #5e7269;
+
+  /* Status */
+  --color-success: #2fe0a6;
+  --color-danger: #ff7a6b;
+  --color-followup: #f2b84b;
+
+  /* Type */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), var(--font-geist-sans), sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-ink);
+    background-image:
+      radial-gradient(
+        60rem 60rem at 50% -20%,
+        rgba(47, 224, 166, 0.1),
+        transparent 60%
+      ),
+      radial-gradient(
+        40rem 40rem at 100% 0%,
+        rgba(231, 196, 128, 0.06),
+        transparent 55%
+      );
+    background-attachment: fixed;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Arabic text uses the dialect-friendly face and reads right to left. */
+  [dir="rtl"],
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  ::selection {
+    background: rgba(47, 224, 166, 0.28);
+    color: var(--color-cream);
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--color-jade);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* App container, mobile first. Stays a comfortable centered column on
+     desktop so signed-in screens read as an installed app on any device. */
+  .aoun-shell {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* Wide container for marketing and desktop layouts. Uses the available
+     width on large screens, collapses to the same mobile padding on phones. */
+  .aoun-wide {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .aoun-wide {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Glass card */
+  .card {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.025),
+        rgba(255, 255, 255, 0)
+      ),
+      var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.03) inset,
+      0 20px 50px -30px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Primary action */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.95rem 1.25rem;
+    border-radius: 0.9rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #042018;
+    background: linear-gradient(180deg, var(--color-jade), var(--color-jade-deep));
+    box-shadow:
+      0 10px 30px -10px rgba(47, 224, 166, 0.55),
+      0 1px 0 rgba(255, 255, 255, 0.25) inset;
+    transition:
+      transform 0.18s var(--ease-out-soft),
+      box-shadow 0.18s var(--ease-out-soft),
+      opacity 0.18s var(--ease-out-soft);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      0 16px 38px -12px rgba(47, 224, 166, 0.7),
+      0 1px 0 rgba(255, 255, 255, 0.25) inset;
+  }
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Secondary / ghost action */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: 0.9rem;
+    font-weight: 550;
+    color: var(--color-cream);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-line);
+    transition:
+      background 0.18s var(--ease-out-soft),
+      border-color 0.18s var(--ease-out-soft);
+  }
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--color-jade-deep);
+  }
+
+  /* Form field */
+  .field-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-muted);
+    margin-bottom: 0.5rem;
+  }
+  .field {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 0.85rem;
+    background: var(--color-ink-soft);
+    border: 1px solid var(--color-line);
+    color: var(--color-cream);
+    font-size: 1rem;
+    transition:
+      border-color 0.18s var(--ease-out-soft),
+      box-shadow 0.18s var(--ease-out-soft);
+  }
+  .field::placeholder {
+    color: var(--color-faint);
+  }
+  /* Field that may hold Latin or Arabic: Latin uses the sans face, Arabic
+     glyphs fall through to the Arabic face automatically. */
+  .field-bilingual {
+    font-family:
+      var(--font-geist-sans), var(--font-ibm-arabic), system-ui, sans-serif;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-jade-deep);
+    box-shadow: 0 0 0 4px rgba(47, 224, 166, 0.12);
+  }
+
+  /* Tappable suggestion chip */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--color-cream);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--color-line);
+    transition:
+      background 0.16s var(--ease-out-soft),
+      border-color 0.16s var(--ease-out-soft),
+      transform 0.16s var(--ease-out-soft);
+  }
+  .chip:hover {
+    background: rgba(47, 224, 166, 0.1);
+    border-color: var(--color-jade-deep);
+    transform: translateY(-1px);
+  }
+
+  /* Status badge base and variants */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge-success {
+    color: var(--color-success);
+    background: rgba(47, 224, 166, 0.12);
+    border-color: rgba(47, 224, 166, 0.32);
+  }
+  .badge-danger {
+    color: var(--color-danger);
+    background: rgba(255, 122, 107, 0.12);
+    border-color: rgba(255, 122, 107, 0.32);
+  }
+  .badge-followup {
+    color: var(--color-followup);
+    background: rgba(242, 184, 75, 0.12);
+    border-color: rgba(242, 184, 75, 0.32);
+  }
+
+  /* Soft divider label */
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+}
+
+/* ===========================================================================
+   Motion
+   =========================================================================== */
+
+@keyframes aoun-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aoun-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: aoun-fade-up 0.6s var(--ease-out-soft) both;
+}
+.animate-fade-in {
+  animation: aoun-fade-in 0.5s ease both;
+}
+
+/* Live call animations: outward call rings, a breathing core, and a result
+   icon that pops into place. */
+@keyframes aoun-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.3);
+    opacity: 0;
+  }
+}
+@keyframes aoun-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@keyframes aoun-pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: aoun-pop 0.55s var(--ease-out-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

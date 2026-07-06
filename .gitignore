@@ -30,8 +30,23 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files: never commit real secrets, but do commit the blank template
 .env*
+!.env.example
+
+# raw secrets handed in for setup, never commit
+variables text.txt
+
+# Claude local settings can contain secrets in allow-listed commands
+.claude/settings.local.json
+
+# Generated pitch deck (share the file directly, do not bloat the repo)
+*.pptx
+
+# internal notes and assets, not part of the shared repo
+/slides/
+/.claude/
+/aoun_build_spec.md
 
 # vercel
 .vercel
